@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.3.1/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2024.3.1/core.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Order Form</title>
+    <style>
+        @font-face {
+            font-family: bella;
+            src: url(bella.ttf);
+        }
+        @font-face {
+            font-family: Relationship\ of\ mélodrame;
+            src: url(Relationship\ of\ mélodrame.ttf);
+        }
+        @font-face {
+            font-family: ROMANTIC;
+            src: url(ROMANTIC.ttf);
+        }
+        @font-face {
+            font-family: rsom;
+            src: url(rsom.ttf);
+        }
+         @font-face {
+            font-family: KGMakesYouStronger;
+            src: url(KGMakesYouStronger.ttf);
+        }
+        body{
+            background-image: url(bg.png);
+        }
+        .header {
+            background: linear-gradient(to right, #e3b1c7, #d35e91);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-family: bella;
+            margin-top: 30px;
+            text-align: center;
+            width: 1400px;
+            margin-left: 30px;
+            margin-top: -20px;
+        }
+        .since{
+            font-family: rsom;
+        }
+        .owner, .since{
+            font-size: 30px;
+        }
+        .title{
+            font-size: 75px;
+        }
+        table {
+            width: 90%;
+            max-width: 1300px;
+            margin: 20px auto;          
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: black;
+            font-family: bella;
+        }
+
+        thead tr {
+            background-color: #cf729a;
+            color: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+            border: none;
+        }
+
+        td {
+            font-family: KGMakesYouStronger;
+            font-size: 26px;
+            letter-spacing: 1px;
+            color: #bf497c !important;
+        }
+
+        tbody tr:hover {
+            background-color: #d18caa; 
+            cursor: pointer;
+        }
+
+        h1{
+            background-color: #cf729a;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            border-radius: 200px;
+            font-family: KGMakesYouStronger;
+            height: 60px;
+            text-align: center;
+            width: 1400px;
+            margin-left: 30px;
+        }
+        .Product{
+            color: #d1729b !important;
+            font-family: rsom;
+            font-size: 25px;
+        }      
+        tr:hover {
+             background-color: #f5f0f3; 
+             cursor:pointer;
+        }
+
+        .price {
+            color: #d1729b !important;
+            font-family: rsom;
+            font-size: 25px;
+        }
+        .title1, .title2, .heading1 {
+            text-align: center;
+            color: #cf729a;
+        }
+
+        .title1, .title2 {
+            font-family: KGMakesYouStronger;
+            font-size: 50px;
+        }
+
+        button{
+            background-color:#d1729b;
+            size: 30px;
+            outline-color: #e3b1c7;
+            margin-top: 5px;
+            font-size: 30px;
+            color: floralwhite;
+            outline: none;
+            border-radius: 60px;
+            width: 400px;
+            font-family: bella;
+            margin-left:540px;
+            font-weight: bold;
+            border: #d1729b;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+        }
+        .summary{
+            background-color: white;
+            padding: 10px;
+            border-color: #cf729a;
+            border-radius: 200px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            font-family: rsom;
+            font-size: 30px;
+            color: #d35e91;
+        }
+        .opening-hours {
+            background: linear-gradient(to right, #e3b1c7, #d35e91);
+            color: white;
+            padding: 10px;
+            border-radius: 80px;
+            margin: 40px auto;
+            text-align: center;
+            font-family: rsom;
+            font-size: 30px;
+            width: 1200px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease-in-out;
+        }
+
+        button:hover {
+            cursor: pointer;
+            background-color: #bf497c;
+            transition: background-color 0.4s ease, transform 0.5s ease;
+            transform: scale(1.1); 
+        }
+         .navbar-custom{
+            background-color: #d1729b;
+        }
+        .navbar-brand{
+            font-family: bella;
+            font-size: 50px;
+            color: #e9d4dd;
+        }
+        .nav-link{
+            font-family:Relationship\ of\ mélodrame ;
+            font-size: 30px;
+            margin-left: 3px;
+            margin-top: 15px;
+        }
+        .navbar-custom,
+        .navbar-custom, .nav-link{
+            color: #e9d4dd  ;
+
+        }
+        .nav-link:hover{
+            color: #bf497c ;
+        }
+        .navbar-brand:hover{
+            color: #e9d4dd  ;
+        }
+        hr{
+            color: #bf497c;
+            height: 30px;
+        }
+        .banner{
+            width: 1470px;
+            height: 400px;
+        }
+        footer{
+        text-align: center;
+        background-color: #cf729a;
+        padding: 5px;
+        color: #e9d4dd;
+        margin-top: -10px;
+        font-family: rsom;
+        }
+        .customer{
+            width: 90%;
+            max-width: 1300px;
+            margin: 20px auto;          
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow:0 4px 15px rgba(0, 0, 0, 0.1);
+            font-family: bella;
+        }
+        label{
+            font-family: rsom;
+            font-size: 40px;
+            color: #d35e91;
+            margin-left: 570px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .customer input{
+            width: 1200px;
+            height: 70px;
+            border-radius: 30px;
+            background-color: #e3b1c7;
+            color: white;
+            text-align: center;
+            font-family: rsom;
+            font-size: 30px;
+            border: palevioletred;
+            margin-left: 50px;
+        }
+        .customer input::placeholder{
+            color: #f7e9ef;
+        }
+        .summary{
+            background-color: white;
+            padding: 10px;
+            border-color: #cf729a;
+            border-radius: 200px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            font-family: rsom;
+            font-size: 30px;
+            color: #d35e91;
+        }
+        .checklistimg{
+            width: 85px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+ <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand"><i><b></b></i>ʚ꩜ɞ Flour Power Bakery</i></b></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                      <a class="nav-link" href="index.html">Home •</a>  
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="page2.html">Place Order •</a>  
+                    </li>
+                     <li class="nav-item">
+                      <a class="nav-link" href="page3.html">Contact Us </a>  
+                    </li>
+                </ul> 
+            </div>
+        </div>
+    </nav>
+    <div class="main-content" >
+        <img src="banner.jpg" class="banner">
+    </div>
+    <hr>
+
+
+        <div class="header">
+             <div id="name1" class="title"></div>
+            <div id="owner" class="owner"></div>
+            <div id="since" class="since"></div>
+        </div><hr>
+
+        <h1>Menu Checklist</h1>
+        <div class="menu-card">
+                <table class="table table-hover">
+                <tbody>
+                    <tr>
+                        <td class="title1">Product Name</td>
+                        <td class="title2">Price (₱)</td>
+                        </tr>
+                    <tr>
+                    <td id="prod1" class="Product">
+                        <img src="1.jpg" class="checklistimg">
+                        <input type="checkbox" id="item1" value="110"> 
+                    </td>
+                    <td id="price1" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod2" class="Product">
+                        <img src="2.jpg" class="checklistimg">
+                        <input type="checkbox" id="item2" value="95"> 
+                    </td>
+                    <td id="price2" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod3" class="Product">
+                        <img src="3.jpg" class="checklistimg">
+                        <input type="checkbox" id="item3" value="120"> 
+                    </td>
+                    <td id="price3" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod4" class="Product">
+                        <img src="4.jpg" class="checklistimg">
+                        <input type="checkbox" id="item4" value="110"> 
+                    </td>
+                    <td id="price4" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod5" class="Product">
+                        <img src="5.jpg" class="checklistimg">
+                        <input type="checkbox" id="item5" value="110"> 
+                    </td>
+                    <td id="price5" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod6" class="Product">
+                        <img src="6.jpg" class="checklistimg">
+                        <input type="checkbox" id="item6" value="90"> 
+                    </td>
+                    <td id="price6" class="price"></td> 
+                    </tr>
+                    <tr>
+                    <td id="prod7" class="Product">
+                        <img src="7.jpg" class="checklistimg">
+                        <input type="checkbox" id="item7" value="90"> 
+                    </td>
+                    <td id="price7" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod8" class="Product">
+                        <img src="8.jpg" class="checklistimg">
+                        <input type="checkbox" id="item8" value="60">
+                    </td>
+                    <td id="price8" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod9" class="Product">
+                        <img src="9.jpg" class="checklistimg">
+                        <input type="checkbox" id="item9" value="220"> 
+                    </td>
+                    <td id="price9" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod10" class="Product">
+                        <img src="10.jpg" class="checklistimg">
+                        <input type="checkbox" id="item10" value="240"> 
+                    </td>
+                    <td id="price10" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod11" class="Product">
+                        <img src="11.jpg" class="checklistimg">
+                        <input type="checkbox" id="item11" value="80"> 
+                    </td>
+                    <td id="price11" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod12" class="Product">
+                        <img src="12.jpg" class="checklistimg">
+                        <input type="checkbox" id="item12" value="80"> 
+                    </td>
+                    <td id="price12" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod13" class="Product">
+                        <img src="13.jpg" class="checklistimg">
+                        <input type="checkbox" id="item13" value="80"> 
+                    </td>
+                    <td id="price13" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod14" class="Product">
+                        <img src="14.jpg" class="checklistimg">
+                        <input type="checkbox" id="item14" value="120"> 
+                    </td>
+                    <td id="price14" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod15" class="Product">
+                        <img src="15.jpg" class="checklistimg">
+                        <input type="checkbox" id="item15" value="110"> 
+                    </td>
+                    <td id="price15" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod16" class="Product">
+                        <img src="16.jpg" class="checklistimg">
+                        <input type="checkbox" id="item16" value="90"> 
+                    </td>
+                    <td id="price16" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod17" class="Product">
+                        <img src="17.jpg" class="checklistimg">
+                        <input type="checkbox" id="item17" value="450"> 
+                    </td>
+                    <td id="price17" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod18" class="Product">
+                        <img src="18.jpg" class="checklistimg">
+                        <input type="checkbox" id="item18" value="120"> 
+                    </td>
+                    <td id="price18" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod19" class="Product">
+                        <img src="19.jpg" class="checklistimg">
+                        <input type="checkbox" id="item19" value="90"> 
+                    </td>
+                    <td id="price19" class="price"></td>
+                    </tr>
+                    <tr>
+                    <td id="prod20" class="Product">
+                        <img src="20.jpg" class="checklistimg">
+                        <input type="checkbox" id="item20" value="75"> 
+                    </td>
+                    <td id="price20" class="price"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <br>
+            <hr>
+            <h1>Customer Details</h1>
+            <hr>
+    
+            <div class="customer">
+                <label for="customer" >Customer Name</label><br><br>
+                <input type="text" id="customer" placeholder="Enter Customer Name"><br><br>
+
+                <label for="address" class="address">Delivery Address</label><br><br>
+                <input type="text" id="address" placeholder="Enter Address"><br><br>
+
+                <label for="number" class="number">Contact Number</label><br><br>
+                <input type="text" id="contact_number" placeholder="Enter Contact Number"><br><br>
+            </div>
+            
+            <button type="submit" class="order" py-click="create_order">Place Order</button><br><br>
+
+            <br><hr>
+            <h1>Order Summary</h1><hr>
+            <div class="summary">
+            <p>・・・・・━━━━⊱⋆⊰━━━━・・・・・</p>
+            <div id="order_output1"></div>
+            <div id="order_output2"></div>
+            <div id="order_output3"></div>
+            <div id="show"></div>
+            <p>・・・・・━━━━⊱⋆⊰━━━━・・・・・</p>
+            </div>
+
+            <br><hr><a href="index.html"><button class="order">← Go to Home</button></a>
+            
+            
+
+            <div class="opening-hours">
+                <i class="fas fa-clock me-2"></i>
+                <span id="openingHours" class="time"></span>
+            </div>
+
+            <footer>
+                &copy; 2025 Flour Power Bakery  l  OBMC Angeles Campus  l  Mischa Joson  l  All Rights Reserved.♡
+            </footer>
+
+
+        <script type="py" src="page2.py"></script>
+</body>
+</html>
